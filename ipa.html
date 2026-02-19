@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KÍ IPA QK</title>
+
+<style>
+body{
+    background:#0f172a;
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.container{
+    max-width:500px;
+    margin:auto;
+    background:#1e293b;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 15px rgba(0,0,0,0.5);
+}
+button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.select-btn{
+    background:#3b82f6;
+    color:white;
+}
+.sign-btn{
+    background:#22c55e;
+    color:white;
+    width:100%;
+    margin-top:15px;
+}
+.install-btn{
+    background:#f59e0b;
+    color:white;
+    width:100%;
+    margin-top:10px;
+    display:none;
+}
+input{
+    width:100%;
+    padding:8px;
+    margin-top:8px;
+    border-radius:6px;
+    border:none;
+}
+.file-label{
+    text-align:left;
+    margin-top:10px;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>KÍ IPA BY QK</h2>
+
+    <!-- 3 Button chọn app -->
+    <div>
+        <button class="select-btn" onclick="selectIPA('esign')">ÉIGN</button>
+        <button class="select-btn" onclick="selectIPA('ksign')">KSIGN</button>
+        <button class="select-btn" onclick="selectIPA('trollx')">TROLLSTORE</button>
+    </div>
+
+    <input type="file" id="ipaFile" accept=".ipa" style="display:none">
+
+    <div id="ipaName" style="margin-top:10px;color:#38bdf8;"></div>
+
+    <!-- Nhập chứng chỉ -->
+    <div class="file-label">File .p12</div>
+    <input type="file" id="p12File" accept=".p12">
+
+    <div class="file-label">Mật khẩu .p12</div>
+    <input type="password" id="p12Pass" placeholder="Nhập mật khẩu">
+
+    <div class="file-label">File MobileProvision</div>
+    <input type="file" id="mobileProvision" accept=".mobileprovision">
+
+    <!-- Button ký -->
+    <button class="sign-btn" onclick="signIPA()">Ký IPA</button>
+
+    <!-- Button cài -->
+    <button class="install-btn" id="installBtn">Yêu cầu cài đặt</button>
+
+</div>
+
+<script>
+
+let selectedApp = "";
+let ipaFileObj = null;
+
+function selectIPA(appName){
+    selectedApp = appName;
+    document.getElementById("ipaFile").click();
+}
+
+document.getElementById("ipaFile").addEventListener("change", function(){
+    ipaFileObj = this.files[0];
+    if(ipaFileObj){
+        document.getElementById("ipaName").innerText =
+            "Đã chọn IPA: " + ipaFileObj.name;
+    }
+});
+
+function signIPA(){
+
+    let p12 = document.getElementById("p12File").files[0];
+    let pass = document.getElementById("p12Pass").value;
+    let provision = document.getElementById("mobileProvision").files[0];
+
+    if(!ipaFileObj || !p12 || !pass || !provision){
+        alert("Vui lòng nhập đầy đủ thông tin!");
+        return;
+    }
+
+    alert("Đang ký IPA cho " + selectedApp + "...\n(Vui lòng chờ)");
+
+    // Giả lập ký thành công sau 3 giây
+    setTimeout(()=>{
+        alert("Ký thành công!");
+        document.getElementById("installBtn").style.display="block";
+        document.getElementById("installBtn").onclick = function(){
+            alert("Bắt đầu cài đặt ứng dụng...");
+        }
+    },3000);
+}
+
+</script>
+
+</body>
+</html>
